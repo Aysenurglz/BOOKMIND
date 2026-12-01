@@ -1,0 +1,963 @@
+
+/* =================================
+   READING PAGE
+================================= */
+
+.reading-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 45px;
+    min-width: 0;
+  }
+  
+  /* =================================
+     WELCOME
+  ================================= */
+  
+  .reading-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(74, 107, 93, 0.12), transparent 40%),
+      var(--surface-color);
+  }
+  
+  .reading-eyebrow {
+    color: var(--accent-color);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
+  
+  .reading-welcome h2 {
+    margin: 8px 0 6px;
+    color: var(--text-primary);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+  }
+  
+  .reading-welcome p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  .reading-welcome-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    background: var(--accent-color);
+    color: white;
+  }
+  
+  /* =================================
+     STATISTICS
+  ================================= */
+  
+  .reading-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  
+  .reading-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px;
+    border: 1px solid var(--border-color);
+    border-radius: 17px;
+    background: var(--surface-color);
+    transition: transform 0.2s ease;
+  }
+  
+  .reading-stat-card:hover {
+    transform: translateY(-3px);
+  }
+  
+  .reading-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 13px;
+  }
+  
+  .reading-stat-icon.green {
+    background: rgba(74, 107, 93, 0.13);
+    color: var(--accent-color);
+  }
+  
+  .reading-stat-icon.blue {
+    background: rgba(74, 144, 184, 0.14);
+    color: #4A90B8;
+  }
+  
+  .reading-stat-icon.gold {
+    background: rgba(198, 146, 58, 0.15);
+    color: #B18435;
+  }
+  
+  .reading-stat-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .reading-stat-card strong {
+    color: var(--text-primary);
+    font-size: 23px;
+    font-weight: 700;
+  }
+  
+  .reading-stat-card div span {
+    color: var(--text-secondary);
+    font-size: 11px;
+  }
+  
+  /* =================================
+     MAIN GRID
+  ================================= */
+  
+  .reading-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    align-items: start;
+    gap: 20px;
+  }
+  
+  .reading-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+  
+  /* =================================
+     SECTION HEADINGS
+  ================================= */
+  
+  .reading-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--accent-color);
+  }
+  
+  .reading-section-heading h3 {
+    margin: 5px 0 0;
+    color: var(--text-primary);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 700;
+  }
+  
+  /* =================================
+     FOCUS TIMER
+  ================================= */
+  
+  .focus-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 21px;
+    background: var(--surface-color);
+  }
+  
+  .focus-card > .reading-section-heading {
+    width: 100%;
+  }
+  
+  .timer-presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+  }
+  
+  .timer-presets button {
+    padding: 9px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    background: var(--surface-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    transition: all 0.2s ease;
+  }
+  
+  .timer-presets button:hover:not(:disabled) {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+  }
+  
+  .timer-presets button.active {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+  }
+  
+  .timer-presets button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+  
+  .timer-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 220px;
+    margin: 25px 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--accent-color) var(--timer-progress),
+      var(--secondary-bg) var(--timer-progress)
+    );
+    position: relative;
+  }
+  
+  .timer-circle::before {
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: var(--surface-color);
+    content: "";
+  }
+  
+  .timer-circle-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+  
+  .timer-circle-inner span {
+    color: var(--text-primary);
+    font-size: 43px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -2px;
+  }
+  
+  .timer-circle-inner small {
+    color: var(--text-secondary);
+    font-size: 11px;
+  }
+  
+  .timer-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .timer-start-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 145px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  
+  .timer-start-button:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+  
+  .timer-start-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .timer-reset-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  
+  .timer-reset-button:hover {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+  }
+  
+  /* TIMER SAVE AREA */
+  
+  .timer-save-area {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .timer-save-area label,
+  .manual-session-card label,
+  .goal-card label {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  
+  .timer-save-area select,
+  .timer-save-area input,
+  .manual-session-card input,
+  .goal-input-row input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    outline: none;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 11px;
+    box-sizing: border-box;
+  }
+  
+  .timer-save-area select:focus,
+  .timer-save-area input:focus,
+  .manual-session-card input:focus {
+    border-color: var(--accent-color);
+  }
+  
+  .reading-selected-book {
+    margin: 0;
+    color: var(--accent-color);
+    font-size: 10px;
+  }
+  
+  .timer-save-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 5px;
+    padding: 12px;
+    border: 1px solid var(--accent-color);
+    border-radius: 11px;
+    background: var(--secondary-bg);
+    color: var(--accent-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  
+  .timer-save-button:hover:not(:disabled) {
+    background: var(--accent-color);
+    color: white;
+  }
+  
+  .timer-save-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  
+  /* =================================
+     DAILY GOAL
+  ================================= */
+  
+  .goal-card,
+  .weekly-card {
+    padding: 21px;
+    border: 1px solid var(--border-color);
+    border-radius: 19px;
+    background: var(--surface-color);
+  }
+  
+  .goal-progress-info {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 24px;
+  }
+  
+  .goal-progress-info strong {
+    color: var(--text-primary);
+    font-size: 29px;
+  }
+  
+  .goal-progress-info span {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+  
+  .goal-progress-track {
+    height: 9px;
+    margin: 13px 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--secondary-bg);
+  }
+  
+  .goal-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent-color);
+    transition: width 0.3s ease;
+  }
+  
+  .goal-card > p {
+    margin: 0 0 20px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  
+  .goal-card > label {
+    display: block;
+    margin-bottom: 8px;
+  }
+  
+  .goal-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .goal-input-row input {
+    max-width: 100px;
+  }
+  
+  .goal-input-row span {
+    color: var(--text-secondary);
+    font-size: 11px;
+  }
+  
+  /* =================================
+     WEEKLY CHART
+  ================================= */
+  
+  .weekly-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    height: 145px;
+    margin-top: 20px;
+  }
+  
+  .weekly-chart-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    height: 100%;
+    min-width: 0;
+  }
+  
+  .weekly-chart-value {
+    min-height: 13px;
+    color: var(--text-secondary);
+    font-size: 9px;
+  }
+  
+  .weekly-bar-track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 95px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--secondary-bg);
+  }
+  
+  .weekly-bar {
+    width: 65%;
+    min-height: 0;
+    border-radius: 6px 6px 2px 2px;
+    background: var(--accent-color);
+    transition: height 0.3s ease;
+  }
+  
+  .weekly-chart-label {
+    color: var(--text-secondary);
+    font-size: 10px;
+  }
+  
+  /* =================================
+     MANUAL SESSION
+  ================================= */
+  
+  .manual-session-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px;
+    border: 1px dashed var(--accent-color);
+    border-radius: 13px;
+    background: var(--secondary-bg);
+    color: var(--accent-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+  }
+  
+  .manual-session-button:hover {
+    background: var(--surface-color);
+  }
+  
+  .manual-session-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 19px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--surface-color);
+  }
+  
+  .manual-session-card h3 {
+    margin: 0 0 5px;
+    color: var(--text-primary);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+  }
+  
+  .manual-session-card button {
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  
+  /* =================================
+     READING HISTORY
+  ================================= */
+  
+  .reading-history {
+    padding: 23px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--surface-color);
+  }
+  
+  .reading-history-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    gap: 9px;
+    color: var(--accent-color);
+    text-align: center;
+  }
+  
+  .reading-history-empty p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .reading-history-empty span {
+    color: var(--text-secondary);
+    font-size: 10px;
+  }
+  
+  .reading-history-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+  }
+  
+  .reading-history-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .reading-history-item:last-child {
+    border-bottom: none;
+  }
+  
+  .history-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--secondary-bg);
+    color: var(--accent-color);
+  }
+  
+  .history-book {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  
+  .history-book strong {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .history-book span,
+  .history-detail span {
+    color: var(--text-secondary);
+    font-size: 10px;
+  }
+  
+  .history-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  
+  .history-detail strong {
+    color: var(--accent-color);
+    font-size: 12px;
+  }
+  
+  /* =================================
+     RESPONSIVE
+  ================================= */
+  
+  @media (max-width: 1000px) {
+    .reading-main-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .reading-side-column {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  
+    .manual-session-button,
+    .manual-session-card {
+      grid-column: span 2;
+    }
+  }
+  
+  @media (max-width: 650px) {
+    .reading-page {
+      gap: 17px;
+    }
+  
+    .reading-welcome {
+      padding: 20px;
+    }
+  
+    .reading-welcome h2 {
+      font-size: 31px;
+    }
+  
+    .reading-welcome-icon {
+      width: 48px;
+      height: 48px;
+    }
+  
+    .reading-stats {
+      gap: 8px;
+    }
+  
+    .reading-stat-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 12px;
+    }
+  
+    .reading-stat-card strong {
+      font-size: 19px;
+    }
+  
+    .reading-stat-card div span {
+      font-size: 9px;
+    }
+  
+    .reading-side-column {
+      display: flex;
+    }
+  
+    .focus-card {
+      padding: 19px;
+    }
+  
+    .timer-circle {
+      width: 190px;
+      height: 190px;
+    }
+  
+    .timer-circle-inner span {
+      font-size: 37px;
+    }
+  
+    .reading-history {
+      padding: 17px;
+    }
+  }
+  
+/* =================================
+   READING PAGE - CONTRAST FIX
+================================= */
+
+/* Kart sınırları ve arka planlar */
+
+.reading-welcome,
+.reading-stat-card,
+.focus-card,
+.goal-card,
+.weekly-card,
+.reading-history,
+.manual-session-card {
+  border: 1px solid #D5DED7;
+  background: #FFFFFF;
+  box-shadow: 0 3px 12px rgba(35, 55, 43, 0.045);
+}
+
+/* Metin okunabilirliği */
+
+.reading-welcome h2,
+.reading-section-heading h3,
+.reading-stat-card strong,
+.timer-circle-inner span,
+.goal-progress-info strong,
+.library-page .reading-section-heading h3 {
+  color: #25352D;
+}
+
+.reading-welcome p,
+.reading-stat-card div span,
+.timer-circle-inner small,
+.goal-card > p,
+.weekly-chart-label,
+.reading-history-empty span,
+.history-book span,
+.history-detail span {
+  color: #59675F;
+}
+
+/* Başlık etiketleri */
+
+.reading-eyebrow {
+  color: #356B55;
+}
+
+/* Sayaç seçenekleri */
+
+.timer-presets button {
+  border: 1px solid #CBD7CE;
+  background: #FFFFFF;
+  color: #43564A;
+  font-weight: 600;
+}
+
+.timer-presets button:hover:not(:disabled) {
+  border-color: #356B55;
+  background: #F0F5F1;
+  color: #285640;
+}
+
+.timer-presets button.active {
+  border-color: #285640;
+  background: #285640;
+  color: #FFFFFF;
+}
+
+/* Sayaç dairesi */
+
+.timer-circle {
+  background: conic-gradient(
+    #356B55 var(--timer-progress),
+    #E0E8E1 var(--timer-progress)
+  );
+}
+
+.timer-circle::before {
+  background: #FFFFFF;
+}
+
+/* Başlat butonu */
+
+.timer-start-button {
+  background: #285640;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(40, 86, 64, 0.18);
+}
+
+.timer-start-button:hover:not(:disabled) {
+  background: #1E4633;
+}
+
+/* Sıfırlama butonu */
+
+.timer-reset-button {
+  border: 1px solid #CBD7CE;
+  background: #FFFFFF;
+  color: #43564A;
+}
+
+.timer-reset-button:hover {
+  border-color: #356B55;
+  background: #F0F5F1;
+  color: #285640;
+}
+
+/* Form alanları */
+
+.timer-save-area select,
+.timer-save-area input,
+.manual-session-card input,
+.goal-input-row input {
+  border: 1px solid #C9D5CC;
+  background: #FFFFFF;
+  color: #25352D;
+}
+
+.timer-save-area select:focus,
+.timer-save-area input:focus,
+.manual-session-card input:focus {
+  border-color: #356B55;
+  box-shadow: 0 0 0 3px rgba(53, 107, 85, 0.10);
+}
+
+/* Oturum kaydet */
+
+.timer-save-button {
+  border: 1px solid #356B55;
+  background: #EAF2EC;
+  color: #285640;
+  font-weight: 700;
+}
+
+.timer-save-button:hover:not(:disabled) {
+  background: #285640;
+  color: #FFFFFF;
+}
+
+/* Günlük hedef */
+
+.goal-progress-track,
+.weekly-bar-track {
+  background: #E5EBE6;
+}
+
+.goal-progress-fill,
+.weekly-bar {
+  background: #356B55;
+}
+
+.goal-input-row input {
+  border: 1px solid #C9D5CC;
+}
+
+/* Grafik */
+
+.weekly-chart-value {
+  color: #43564A;
+  font-weight: 600;
+}
+
+/* Manuel oturum */
+
+.manual-session-button {
+  border: 1px dashed #73917D;
+  background: #EDF3EE;
+  color: #285640;
+}
+
+.manual-session-button:hover {
+  background: #E1ECE3;
+}
+
+.manual-session-card button {
+  background: #285640;
+  color: #FFFFFF;
+}
+
+/* Geçmiş kayıtları */
+
+.reading-history-item {
+  border-bottom: 1px solid #E0E7E1;
+}
+
+.history-icon {
+  background: #EAF2EC;
+  color: #356B55;
+}
+
+.history-book strong,
+.history-detail strong {
+  color: #25352D;
+}
+
+/* İstatistik ikonları */
+
+.reading-stat-icon.green {
+  background: #E4EFE7;
+  color: #285640;
+}
+
+.reading-stat-icon.blue {
+  background: #E5EFF6;
+  color: #356B91;
+}
+
+.reading-stat-icon.gold {
+  background: #F6EFDF;
+  color: #98702D;
+}

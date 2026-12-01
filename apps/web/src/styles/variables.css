@@ -1,0 +1,73 @@
+/* BOOKMIND - MORNING */
+
+:root,
+[data-theme="morning"] {
+  color-scheme: light;
+
+  --bg-primary: #FAF6EF;
+  --bg-secondary: #F2ECE1;
+  --surface: #FFFFFF;
+
+  --accent-primary: #4A6B5D;
+  --accent-secondary: #C6923A;
+
+  --text-primary: #231F1D;
+  --text-secondary: #77716B;
+
+  --border: rgba(74, 107, 93, 0.15);
+  --shadow: 0 8px 28px rgba(48, 57, 47, 0.07);
+}
+
+/* BOOKMIND - DAY */
+
+[data-theme="day"] {
+  color-scheme: light;
+
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #EFF4F8;
+  --surface: #FFFFFF;
+
+  --accent-primary: #2D6A4F;
+  --accent-secondary: #4A90B8;
+
+  --text-primary: #18222F;
+  --text-secondary: #718096;
+
+  --border: rgba(45, 106, 79, 0.14);
+  --shadow: 0 8px 28px rgba(36, 65, 80, 0.06);
+}
+
+/* BOOKMIND - EVENING */
+
+[data-theme="evening"] {
+  color-scheme: dark;
+
+  --bg-primary: #111915;
+  --bg-secondary: #19241F;
+  --surface: #202D26;
+
+  --accent-primary: #D4A359;
+  --accent-secondary: #7FA393;
+
+  --text-primary: #F2EDE4;
+  --text-secondary: #B0B8AE;
+
+  --border: rgba(212, 163, 89, 0.16);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* SHARED DESIGN TOKENS */
+
+:root {
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", Inter, sans-serif;
+
+  --sidebar-width: 260px;
+  --header-height: 84px;
+
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+
+  --transition: 400ms ease;
+}

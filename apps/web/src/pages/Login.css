@@ -1,0 +1,231 @@
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(198, 146, 58, 0.10), transparent 30%),
+      radial-gradient(circle at 85% 80%, rgba(74, 107, 93, 0.12), transparent 30%),
+      #faf6ef;
+  }
+  
+  .login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px;
+    border: 1px solid #e9e1d6;
+    border-radius: 22px;
+    background: #fffdfa;
+    box-shadow: 0 20px 60px rgba(43, 48, 41, 0.08);
+  }
+  
+  .login-brand {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 38px;
+    text-align: center;
+  }
+  
+  .login-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 12px;
+    border-radius: 17px;
+    background: #4a6b5d;
+    color: #fff;
+  }
+  
+  .login-brand h1 {
+    margin: 0;
+    color: #231f1d;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    font-weight: 600;
+  }
+  
+  .login-brand span {
+    margin-top: 3px;
+    color: #928a80;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+  
+  .login-heading {
+    margin-bottom: 27px;
+  }
+  
+  .login-heading h2 {
+    margin: 0 0 7px;
+    color: #231f1d;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 600;
+  }
+  
+  .login-heading p {
+    margin: 0;
+    color: #8a8279;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .login-form label {
+    margin-top: 9px;
+    color: #393630;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .login-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #e7e0d6;
+    border-radius: 10px;
+    background: #fff;
+    color: #928a80;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .login-input-wrapper:focus-within {
+    border-color: #4a6b5d;
+    box-shadow: 0 0 0 3px rgba(74, 107, 93, 0.10);
+  }
+  
+  .login-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #231f1d;
+    font: inherit;
+    font-size: 13px;
+  }
+  
+  .login-input-wrapper input::placeholder {
+    color: #b0a99f;
+  }
+  
+  .login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 49px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #4a6b5d;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  
+  .login-submit:hover {
+    background: #385648;
+  }
+  
+  .login-submit:active {
+    transform: scale(0.99);
+  }
+  
+  .login-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  
+  .login-error {
+    margin: 4px 0;
+    color: #b33e3e;
+    font-size: 12px;
+  }
+  
+  .login-footer {
+    margin: 30px 0 0;
+    color: #a39a8f;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    font-style: italic;
+    text-align: center;
+  }
+  
+  @media (max-width: 480px) {
+    .login-page {
+      padding: 16px;
+    }
+  
+    .login-card {
+      padding: 30px 23px;
+    }
+  }
+  
+/* Giriş ve kayıt ekranı geçişi */
+
+.login-mode-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 22px;
+    color: #8a8279;
+    font-size: 12px;
+  }
+  
+  .login-mode-switch button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #4a6b5d;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .login-mode-switch button:hover {
+    color: #385648;
+    text-decoration: underline;
+  }
+  
+  .login-success {
+    margin: 4px 0;
+    color: #3d7958;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  
+  /* Kayıt formunda kartın taşmasını önle */
+  
+  .login-card {
+    box-sizing: border-box;
+  }
+  
+  .login-input-wrapper {
+    box-sizing: border-box;
+  }
+  
+  @media (max-width: 480px) {
+    .login-mode-switch {
+      flex-wrap: wrap;
+      text-align: center;
+    }
+  }
+  

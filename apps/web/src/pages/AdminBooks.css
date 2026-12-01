@@ -1,0 +1,595 @@
+
+/* BOOKMIND - KITAP YONETIMI */
+
+.admin-books-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: #29251f;
+  }
+  
+  .admin-books-page *,
+  .admin-books-page *::before,
+  .admin-books-page *::after {
+    box-sizing: border-box;
+  }
+  
+  .admin-books-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  
+  .admin-books-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: #8b765f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+  }
+  
+  .admin-books-header h2 {
+    margin: 0;
+    color: #29251f;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+  }
+  
+  .admin-books-header p {
+    margin: 7px 0 0;
+    color: #88817a;
+    font-size: 13px;
+  }
+  
+  .admin-book-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 9px;
+    background: #426b56;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  
+  .admin-book-add-button:hover {
+    background: #345642;
+    transform: translateY(-1px);
+  }
+  
+  .admin-books-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .admin-book-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 22px;
+    border: 1px solid #eee9e2;
+    border-radius: 12px;
+    background: #fff;
+  }
+  
+  .admin-book-stat span {
+    color: #88817a;
+    font-size: 12px;
+  }
+  
+  .admin-book-stat strong {
+    color: #29251f;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+  }
+  
+  .admin-book-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    border: 1px solid #d8e8dc;
+    border-radius: 9px;
+    background: #f1f8f2;
+    color: #426b56;
+    font-size: 13px;
+  }
+  
+  .admin-book-feedback button {
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  
+  .admin-books-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  
+  .admin-book-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    min-width: 180px;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #e9e4dc;
+    border-radius: 9px;
+    background: #fff;
+    color: #938b81;
+  }
+  
+  .admin-book-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #29251f;
+    font: inherit;
+    font-size: 13px;
+  }
+  
+  .admin-book-search input::placeholder {
+    color: #aaa39a;
+  }
+  
+  .admin-books-toolbar select {
+    min-width: 145px;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #e9e4dc;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #514b43;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  
+  .admin-book-search:focus-within,
+  .admin-books-toolbar select:focus {
+    border-color: #426b56;
+    box-shadow: 0 0 0 3px rgba(66, 107, 86, 0.1);
+  }
+  
+  .admin-books-list {
+    overflow: hidden;
+    border: 1px solid #eee9e2;
+    border-radius: 12px;
+    background: #fff;
+  }
+  
+  .admin-books-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px;
+    border-bottom: 1px solid #f0ece6;
+  }
+  
+  .admin-books-list-heading h3 {
+    margin: 0;
+    color: #29251f;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  
+  .admin-books-list-heading p {
+    margin: 5px 0 0;
+    color: #938b81;
+    font-size: 11px;
+  }
+  
+  .admin-book-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .admin-book-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+  }
+  
+  .admin-book-table th {
+    padding: 13px 18px;
+    border-bottom: 1px solid #eee9e2;
+    background: #fbfaf7;
+    color: #898176;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+  
+  .admin-book-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #f1eee9;
+    color: #625b52;
+    font-size: 12px;
+  }
+  
+  .admin-book-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .admin-book-table tbody tr:hover {
+    background: #fdfcf9;
+  }
+  
+  .admin-book-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 210px;
+  }
+  
+  .admin-book-info > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  
+  .admin-book-info strong {
+    overflow: hidden;
+    color: #29251f;
+    font-size: 12px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+  }
+  
+  .admin-book-info span {
+    color: #938b81;
+    font-size: 11px;
+  }
+  
+  .admin-book-cover {
+    display: grid;
+    flex: 0 0 39px;
+    place-items: center;
+    width: 39px;
+    height: 48px;
+    border-radius: 5px 8px 8px 5px;
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow: inset 3px 0 rgba(0, 0, 0, 0.09), 2px 3px 6px rgba(40, 30, 20, 0.1);
+  }
+  
+  .admin-book-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #b88736;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  
+  .admin-book-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  
+  .admin-book-status.active {
+    background: #eaf4ec;
+    color: #34734a;
+  }
+  
+  .admin-book-status.inactive {
+    background: #f4eaea;
+    color: #985252;
+  }
+  
+  .admin-book-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  
+  .admin-book-actions button {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    border: 1px solid #e9e4dc;
+    border-radius: 8px;
+    background: #fff;
+    color: #625b52;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  
+  .admin-book-actions button:hover {
+    border-color: #d9e4da;
+    background: #f1f6f1;
+    color: #426b56;
+  }
+  
+  .admin-book-actions button.delete:hover {
+    border-color: #e4baba;
+    background: #f9eded;
+    color: #a33d3d;
+  }
+  
+  .admin-books-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    padding: 30px;
+    color: #a49b90;
+    text-align: center;
+  }
+  
+  .admin-books-empty h3 {
+    margin: 13px 0 6px;
+    color: #514b43;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 23px;
+  }
+  
+  .admin-books-empty p {
+    margin: 0;
+    color: #938b81;
+    font-size: 12px;
+  }
+  
+  .admin-book-modal-overlay {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 24px;
+    background: rgba(25, 29, 25, 0.55);
+    backdrop-filter: blur(4px);
+  }
+  
+  .admin-book-modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 26px;
+    border: 1px solid #eee9e2;
+    border-radius: 16px;
+    background: #fff;
+    color: #29251f;
+    box-shadow: 0 20px 70px rgba(25, 29, 25, 0.18);
+  }
+  
+  .admin-book-modal-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+  }
+  
+  .admin-book-modal-heading span {
+    color: #8b765f;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+  
+  .admin-book-modal-heading h3 {
+    margin: 7px 0 0;
+    color: #29251f;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+  }
+  
+  .admin-book-modal-heading button {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: #f5f1e9;
+    color: #625b52;
+    cursor: pointer;
+  }
+  
+  .admin-book-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .admin-book-modal form > label,
+  .admin-book-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #514b43;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  
+  .admin-book-modal input:not([type="checkbox"]):not([type="color"]),
+  .admin-book-modal select,
+  .admin-book-modal textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 41px;
+    padding: 10px 12px;
+    border: 1px solid #e9e4dc;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #29251f;
+    font: inherit;
+    font-size: 12px;
+  }
+  
+  .admin-book-modal textarea {
+    min-height: 95px;
+    resize: vertical;
+  }
+  
+  .admin-book-modal input:focus,
+  .admin-book-modal select:focus,
+  .admin-book-modal textarea:focus {
+    border-color: #426b56;
+    box-shadow: 0 0 0 3px rgba(66, 107, 86, 0.1);
+  }
+  
+  .admin-book-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  
+  .admin-book-form-grid input[type="color"] {
+    width: 100%;
+    height: 41px;
+    padding: 4px;
+    border: 1px solid #e9e4dc;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+  }
+  
+  .admin-book-active-checkbox {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 9px !important;
+    color: #514b43;
+    font-weight: 500 !important;
+  }
+  
+  .admin-book-active-checkbox input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #426b56;
+  }
+  
+  .admin-book-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  
+  .admin-book-cancel,
+  .admin-book-save {
+    min-height: 41px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  
+  .admin-book-cancel {
+    border: 1px solid #e9e4dc;
+    background: #fff;
+    color: #625b52;
+  }
+  
+  .admin-book-cancel:hover {
+    background: #f8f6f2;
+  }
+  
+  .admin-book-save {
+    border: 1px solid #426b56;
+    background: #426b56;
+    color: #fff;
+  }
+  
+  .admin-book-save:hover {
+    border-color: #345642;
+    background: #345642;
+  }
+  
+  .admin-book-cancel:active,
+  .admin-book-save:active {
+    transform: scale(0.98);
+  }
+  
+  @media (max-width: 760px) {
+    .admin-books-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .admin-books-toolbar {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .admin-books-toolbar select {
+      width: 100%;
+    }
+  
+    .admin-book-table {
+      min-width: 760px;
+    }
+  }
+  
+  @media (max-width: 520px) {
+    .admin-books-stats {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  
+    .admin-books-header h2 {
+      font-size: 30px;
+    }
+  
+    .admin-book-modal {
+      padding: 20px;
+    }
+  
+    .admin-book-form-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .admin-book-modal-actions {
+      flex-direction: column-reverse;
+    }
+  
+    .admin-book-cancel,
+    .admin-book-save {
+      width: 100%;
+    }
+  }
+  
